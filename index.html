@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClearLift - Background Remover and Upscaler</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Image editing workspace">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">ClearLift Studio</p>
+            <h1>Remove image backgrounds and upscale in one clean workspace.</h1>
+          </div>
+          <button class="ghost-button" id="resetBtn" type="button">Reset</button>
+        </div>
+
+        <div class="editor-grid">
+          <section class="preview-panel" aria-label="Image preview">
+            <label class="drop-zone" id="dropZone">
+              <input id="fileInput" type="file" accept="image/*">
+              <span class="upload-icon">+</span>
+              <strong>Drop an image here</strong>
+              <span>or choose a file to start editing</span>
+            </label>
+
+            <div class="canvas-wrap hidden" id="canvasWrap">
+              <canvas id="previewCanvas"></canvas>
+              <div class="status-pill" id="statusPill">Ready</div>
+            </div>
+          </section>
+
+          <aside class="tools-panel" aria-label="Editing tools">
+            <div class="tool-block">
+              <div class="tool-heading">
+                <span>1</span>
+                <div>
+                  <h2>Background Remover</h2>
+                  <p>Removes only edge-connected background; raise tolerance if background remains.</p>
+                </div>
+              </div>
+              <label class="control-row">
+                <span>Tolerance</span>
+                <output id="toleranceValue">38</output>
+              </label>
+              <input id="toleranceSlider" type="range" min="4" max="70" value="22">
+
+              <label class="control-row">
+                <span>Edge softness</span>
+                <output id="softnessValue">3</output>
+              </label>
+              <input id="softnessSlider" type="range" min="0" max="10" value="3">
+
+              <div class="button-row">
+                <button id="removeBgBtn" type="button">Remove background</button>
+                <button id="restoreBtn" class="secondary-button" type="button">Restore</button>
+              </div>
+            </div>
+
+            <div class="tool-block">
+              <div class="tool-heading">
+                <span>2</span>
+                <div>
+                  <h2>Upscaler</h2>
+                  <p>Export a larger, cleaner PNG from the current preview.</p>
+                </div>
+              </div>
+              <div class="scale-options" role="radiogroup" aria-label="Upscale amount">
+                <label><input type="radio" name="scale" value="2" checked> 2x</label>
+                <label><input type="radio" name="scale" value="3"> 3x</label>
+                <label><input type="radio" name="scale" value="4"> 4x</label>
+              </div>
+              <button id="downloadBtn" type="button">Download PNG</button>
+            </div>
+
+            <div class="info-strip">
+              <strong>Private by design.</strong>
+              <span>Your image stays in this browser window while editing.</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
